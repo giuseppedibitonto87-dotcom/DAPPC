@@ -1,0 +1,90 @@
+[System]
+Name='LAB4_cluster5'
+Type='mamdani'
+Version=2.0
+NumInputs=8
+NumOutputs=1
+NumRules=0
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='PIP_max_value'
+Range=[0 2625]
+NumMFs=4
+MF1='Ridotto':'trapmf',[0 0 18 21]
+MF2='Nella norma':'trapmf',[18 21 30 34]
+MF3='Aumentato':'trapmf',[30 34 40 43]
+MF4='Molto aumentato':'trapmf',[40 43 2625 2625]
+
+[Input2]
+Name='chloride_max_value'
+Range=[80 120]
+NumMFs=4
+MF1='Ridotto':'trapmf',[80 80 99 105]
+MF2='Nella norma':'trapmf',[99 105 112 114]
+MF3='Aumentato':'trapmf',[112 114 118 119]
+MF4='Molto aumentato':'trimf',[118 120 120]
+
+[Input3]
+Name='hemoglobin_min_value'
+Range=[2.7 18]
+NumMFs=4
+MF1='Ridotto':'trapmf',[2.7 2.7 6.8 7.4]
+MF2='Nella norma':'trapmf',[6.8 7.4 10.3 11]
+MF3='Aumentato':'trapmf',[10.3 11 14 14.6]
+MF4='Molto aumentato':'trapmf',[14 14.6 18 18]
+
+[Input4]
+Name='WBC_max value'
+Range=[0.2 116]
+NumMFs=4
+MF1='Ridotto':'trimf',[0.2 0.2 10]
+MF2='Nella norma':'trapmf',[3 10 20 25]
+MF3='Aumentato':'trapmf',[20 25 34 40]
+MF4='Molto aumentato':'trapmf',[34 40 116 116]
+
+[Input5]
+Name='platelet_count_max_value'
+Range=[15 1191]
+NumMFs=4
+MF1='Ridotto':'trimf',[15 15 20]
+MF2='Nella norma':'trapmf',[16 161 293 300]
+MF3='Aumentato':'trapmf',[293 300 491 500]
+MF4='Molto aumentato':'trapmf',[491 500 1191 1191]
+
+[Input6]
+Name='hemoglobin_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Input7]
+Name='heart_rate_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Input8]
+Name='mean_airway_pressure_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Output1]
+Name='output1'
+Range=[-0.5 1.5]
+NumMFs=2
+MF1='classe 0':'trimf',[-0.5 0 0.5]
+MF2='classe 1':'trimf',[0.5 1 1.5]
+
+[Rules]

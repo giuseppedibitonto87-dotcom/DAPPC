@@ -1,0 +1,88 @@
+[System]
+Name='LAB4_cluster11'
+Type='mamdani'
+Version=2.0
+NumInputs=8
+NumOutputs=1
+NumRules=0
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='PEEP_max_value'
+Range=[0.6 535]
+NumMFs=4
+MF1='Ridotto':'trimf',[0.6 0.6 5]
+MF2='Nella norma':'trapmf',[1 5 10 12]
+MF3='Aumentato':'trapmf',[10 12 17 19]
+MF4='Molto aumentato':'trapmf',[17 19 535 535]
+
+[Input2]
+Name='WBC_min_value'
+Range=[0.1 81.6]
+NumMFs=4
+MF1='Ridotto':'trimf',[0.1 0.1 7]
+MF2='Nella norma':'trapmf',[5 7 11 13]
+MF3='Aumentato':'trapmf',[11 13 18 20]
+MF4='Molto aumentato':'trapmf',[18 20 816 816]
+
+[Input3]
+Name='PTT_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Input4]
+Name='PEEP_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Input5]
+Name='WBC_max_value'
+Range=[0.2 116]
+NumMFs=4
+MF1='Ridotto':'trimf',[0.2 0.2 10]
+MF2='Nella norma':'trapmf',[3 10 20 25]
+MF3='Aumentato':'trapmf',[20 25 34 40]
+MF4='Molto aumentato':'trapmf',[34 40 116 116]
+
+[Input6]
+Name='respiratory_rate_max_value'
+Range=[14 689]
+NumMFs=4
+MF1='Ridotto':'trapmf',[14 14 20 24]
+MF2='Nella norma':'trapmf',[20 24 36 40]
+MF3='Aumentato':'trapmf',[36 40 50 54]
+MF4='Molto aumentato':'trapmf',[50 54 689 689]
+
+[Input7]
+Name='PIP_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Input8]
+Name='sedatives'
+Range=[0 1]
+NumMFs=2
+MF1='Yes':'trimf',[0 0 0.5]
+MF2='No':'trimf',[0.5 1 1]
+
+[Output1]
+Name='output1'
+Range=[-0.5 1.5]
+NumMFs=2
+MF1='Class 0':'trimf',[-0.5 0 0.5]
+MF2='Class 1':'trimf',[0.5 1 1.5]
+
+[Rules]

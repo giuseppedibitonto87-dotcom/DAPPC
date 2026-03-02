@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Dataset copies inside lab folders (redundant duplicates)
+labs/**/dataset_weaning*.xlsx
+
+# Keep: data/dataset_weaning_final.xlsx (reference dataset)
+
+# MATLAB temporary files
+*.asv
+*.m~
+
+# Backup files
+*.bkp

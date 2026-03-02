@@ -1,0 +1,123 @@
+[System]
+Name='LAB4_cluster10_definitivo'
+Type='mamdani'
+Version=2.0
+NumInputs=8
+NumOutputs=1
+NumRules=35
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='platelet_count_min_value'
+Range=[5 820]
+NumMFs=4
+MF1='Ridotto':'trapmf',[5 5 84 104]
+MF2='Normale':'trapmf',[84 104 197 217]
+MF3='Aumentato':'trapmf',[197 217 316 336]
+MF4='Molto Aumentato':'trapmf',[316 336 820 820]
+
+[Input2]
+Name='sedation_days'
+Range=[0 15]
+NumMFs=3
+MF1='Basso':'trapmf',[0 0 1 2]
+MF2='Medio':'trapmf',[1 2 4 5]
+MF3='Alto':'trapmf',[4 5 15 15]
+
+[Input3]
+Name='chloride_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and Ascending':'trimf',[0.5 1 1.5]
+MF3='Present and Descending':'trimf',[1.5 2 2]
+
+[Input4]
+Name='hemoglobin_min_value'
+Range=[2.7 18]
+NumMFs=4
+MF1='Ridotto':'trapmf',[2.7 2.7 5.4 7.4]
+MF2='Normale':'trapmf',[5.4 7.4 10.3 12.3]
+MF3='Aumentato':'trapmf',[10.3 12.3 12.6 14.6]
+MF4='Molto Aumentato':'trapmf',[12.6 14.6 18 18]
+
+[Input5]
+Name='tidal_volume_value'
+Range=[0 818]
+NumMFs=3
+MF1='Ridotto':'trapmf',[0 0 155.25 185.25]
+MF2='Normale':'trapmf',[155.25 185.25 415 445]
+MF3='Aumentato':'trapmf',[415 445 818 818]
+
+[Input6]
+Name='pH_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and Ascending':'trimf',[0.5 1 1.5]
+MF3='Present and Descending':'trimf',[1.5 2 2]
+
+[Input7]
+Name='tidal_volume_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and Ascending':'trimf',[0.5 1 1.5]
+MF3='Present and Descending':'trimf',[1.5 2 2]
+
+[Input8]
+Name='respiratory_rate_max_value'
+Range=[14 689]
+NumMFs=4
+MF1='Ridotto':'trapmf',[14 14 19 24]
+MF2='Normale':'trapmf',[19 24 36 41]
+MF3='Aumentato':'trapmf',[36 41 49 54]
+MF4='Molto Aumentato':'trapmf',[49 54 689 689]
+
+[Output1]
+Name='output1'
+Range=[-0.5 1.5]
+NumMFs=2
+MF1='class 0':'trimf',[-0.5 0 0.7]
+MF2='class 1':'trimf',[0.3 1 1.5]
+
+[Rules]
+2 1 2 2 2 1 2 3, 1 (1) : 1
+2 2 1 2 2 2 1 2, 1 (1) : 1
+1 1 2 2 2 2 1 2, 1 (1) : 1
+1 1 1 2 1 2 2 3, 1 (1) : 1
+2 2 2 2 1 2 2 3, 1 (1) : 1
+2 2 1 1 1 1 1 2, 1 (1) : 1
+3 1 1 2 2 1 2 3, 1 (1) : 1
+3 3 1 3 2 1 2 2, 1 (1) : 1
+1 2 1 2 1 1 2 4, 1 (1) : 1
+2 1 1 2 2 2 1 3, 1 (1) : 1
+2 1 1 2 2 1 2 2, 1 (1) : 1
+2 1 1 2 2 1 1 2, 1 (1) : 1
+2 1 2 2 1 1 1 2, 1 (1) : 1
+2 1 1 2 2 2 2 2, 1 (1) : 1
+2 3 1 2 2 1 2 3, 1 (1) : 1
+2 2 1 2 1 1 2 2, 2 (1) : 1
+1 1 1 2 2 1 1 2, 2 (1) : 1
+2 1 1 2 2 2 1 2, 2 (1) : 1
+1 3 1 2 2 1 2 3, 2 (1) : 1
+2 1 2 2 1 1 2 3, 2 (1) : 1
+2 1 2 2 2 1 1 2, 2 (1) : 1
+3 3 1 2 2 2 2 2, 2 (1) : 1
+2 2 1 2 2 1 1 3, 2 (1) : 1
+2 1 1 2 3 1 3 2, 2 (1) : 1
+1 1 1 1 1 1 2 4, 2 (1) : 1
+1 2 1 2 1 1 1 2, 2 (1) : 1
+2 1 1 2 2 1 2 2, 2 (1) : 1
+2 1 1 2 2 1 1 2, 2 (1) : 1
+2 3 1 2 1 1 2 2, 2 (1) : 1
+2 1 1 2 1 2 2 2, 2 (1) : 1
+1 2 2 2 2 2 2 2, 2 (1) : 1
+2 3 1 2 2 1 2 2, 2 (1) : 1
+1 3 1 2 2 2 1 3, 2 (1) : 1
+1 1 1 2 2 2 2 2, 2 (1) : 1
+2 1 1 2 1 1 1 2, 2 (1) : 1

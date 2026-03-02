@@ -1,0 +1,91 @@
+[System]
+Name='LAB4_cluster6'
+Type='mamdani'
+Version=2.0
+NumInputs=8
+NumOutputs=1
+NumRules=0
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='PIP_max_value'
+Range=[0 2625]
+NumMFs=4
+MF1='Ridotto':'trapmf',[0 0 18 21]
+MF2='Nella norma':'trapmf',[18 21 30 34]
+MF3='Aumentato':'trapmf',[30 34 40 43]
+MF4='Molto aumentato':'trapmf',[40 43 2625 2625]
+
+[Input2]
+Name='PTT_min_value'
+Range=[19.4 88.6]
+NumMFs=4
+MF1='Ridotto':'trimf',[19.4 19.4 26]
+MF2='Nella norma':'trapmf',[20 26 31.5 37.5]
+MF3='Aumentato':'trapmf',[31.5 37.5 39.6 45.6]
+MF4='Molto aumentato':'trapmf',[39.6 45.6 88.6 88.6]
+
+[Input3]
+Name='heart_rate_max_value'
+Range=[43 257]
+NumMFs=4
+MF1='Ridotto':'trapmf',[43 43 85 90]
+MF2='Nella norma':'trapmf',[85 90 125 130]
+MF3='Aumentato':'trapmf',[125 130 172 177]
+MF4='Molto aumentato':'trapmf',[172 177 257 257]
+
+[Input4]
+Name='mean_airway_pressure_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2.5]
+
+[Input5]
+Name='heart_rate_min_value'
+Range=[0 130]
+NumMFs=4
+MF1='Ridotto':'trimf',[0 0 57]
+MF2='Nella norma':'trapmf',[50 57 75 82]
+MF3='Aumentato':'trapmf',[75 82 102 108]
+MF4='Molto aumentato':'trapmf',[102 108 130 130]
+
+[Input6]
+Name='MRH'
+Range=[0 8]
+NumMFs=4
+MF1='Ridotto':'trimf',[0 0 1]
+MF2='Nella norma':'trapmf',[0.5 1 2 3]
+MF3='Aumentato':'trapmf',[2 3 5 6]
+MF4='Molto aumentato':'trapmf',[5 6 8 8]
+
+[Input7]
+Name='PT_max_value'
+Range=[8.7 119.3]
+NumMFs=4
+MF1='Ridotto':'trimf',[8.7 8.7 13.5]
+MF2='Nella norma':'trapmf',[8.7 13.5 18.6 22]
+MF3='Aumentato':'trapmf',[18.6 22 26.2 26.6]
+MF4='Molto aumentato':'trapmf',[26.2 26.6 119.3 119.3]
+
+[Input8]
+Name='PT_trend'
+Range=[0 2]
+NumMFs=3
+MF1='Absent':'trimf',[0 0 0.5]
+MF2='Present and ascending':'trimf',[0.5 1 1.5]
+MF3='Present and descending':'trimf',[1.5 2 2]
+
+[Output1]
+Name='output1'
+Range=[-0.5 1.5]
+NumMFs=2
+MF1='Class 0':'trimf',[-0.5 0 0.5]
+MF2='Class 1':'trimf',[0.5 1 1.5]
+
+[Rules]
